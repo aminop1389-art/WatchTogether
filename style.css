@@ -1,0 +1,363 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Roboto', sans-serif;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: #fff;
+}
+
+/* بکگراند سینمایی */
+.background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.9) 100%), url('https://images.unsplash.com/photo-1601045520826-fd30b7984f0f?auto=format&fit=crop&w=1950&q=80') no-repeat center center/cover;
+  filter: brightness(0.5);
+  z-index: -1;
+  transition: 0.5s;
+}
+
+/* Navbar */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 60px;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 40px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+  z-index: 10;
+}
+
+.navbar .logo {
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+.navbar .nav-links {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+.navbar .nav-links li a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+  transition: 0.3s;
+  position: relative;
+}
+
+.navbar .nav-links li a::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  background: #ff4e50;
+  left: 0;
+  bottom: -4px;
+  transition: 0.3s;
+}
+
+.navbar .nav-links li a:hover::after {
+  width: 100%;
+}
+
+.navbar .nav-links li a:hover {
+  color: #ff4e50;
+}
+
+/* Container اصلی */
+.container {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  padding-top: 80px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* ویدیو */
+.video-section {
+  flex: 2;
+}
+
+.video-container {
+  position: relative;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 0 50px rgba(0,0,0,0.8);
+}
+
+video {
+  width: 100%;
+  border-radius: 15px;
+  background: black;
+}
+
+.file-input {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: linear-gradient(45deg, #ff4e50, #ffb199);
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  transition: 0.3s;
+}
+
+.file-input:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+}
+
+/* چت */
+.chat-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.chat-container {
+  background: rgba(0,0,0,0.6);
+  border-radius: 15px;
+  height: 500px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.chat-header {
+  padding: 12px;
+  background: rgba(20,20,20,0.9);
+  font-weight: bold;
+  text-align: center;
+  font-size: 1.1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  position: relative;
+}
+
+.messages {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.messages div {
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 12px;
+  animation: fadeIn 0.3s ease;
+  word-wrap: break-word;
+}
+
+.chat-input {
+  display: flex;
+  border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  outline: none;
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  border-radius: 12px 0 0 12px;
+  font-size: 16px;
+}
+
+.chat-input input:focus {
+  background: rgba(255,255,255,0.25);
+}
+
+.chat-input button {
+  padding: 0 20px;
+  background: linear-gradient(45deg, #ff4e50, #ffb199);
+  border: none;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 0 12px 12px 0;
+  transition: 0.3s;
+}
+
+.chat-input button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(45deg, #ff7878, #ffc3b3);
+}
+
+/* ریاکشن */
+.reactions-box {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.reactions-box button {
+  font-size: 26px;
+  padding: 10px 14px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  background: rgba(255,255,255,0.2);
+  transition: 0.3s;
+}
+
+.reactions-box button:hover {
+  transform: scale(1.3);
+  background: rgba(255,255,255,0.4);
+}
+
+/* باکس ریاکشن مرتب */
+.reaction-display {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.reaction-item {
+  font-size: 28px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.1);
+  animation: pop 0.3s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* حالت فول اسکرین چت */
+.fullscreen-chat {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 999;
+  border-radius: 0;
+  background: rgba(0,0,0,0.95);
+  display: flex;
+  flex-direction: column;
+}
+
+.fullscreen-chat .messages {
+  flex: 1;
+  padding: 20px;
+}
+
+.fullscreen-chat .chat-input {
+  padding: 10px;
+}
+
+/* دکمه بستن چت فول‌اسکرین */
+.close-chat {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  display: none;
+}
+
+.fullscreen-chat .close-chat {
+  display: block;
+}
+
+/* Sticker / Reaction Panel */
+.sticker-panel {
+  position: absolute;
+  bottom: 60px;
+  left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px;
+  background: rgba(0,0,0,0.7);
+  border-radius: 15px;
+  display: none;
+  z-index: 1000;
+  max-width: 220px;
+}
+
+.sticker-panel span {
+  font-size: 28px;
+  padding: 6px;
+  cursor: pointer;
+  transition: transform 0.2s;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.1);
+}
+
+.sticker-panel span:hover {
+  transform: scale(1.3);
+  background: rgba(255,255,255,0.3);
+}
+
+/* Floating reactions */
+#floating-reactions {
+  position: absolute;
+  bottom: 80px;
+  left: 20px;
+  pointer-events: none;
+  z-index: 999;
+}
+
+.floating-reaction {
+  position: absolute;
+  animation: floatUp 1s ease forwards;
+  user-select: none;
+}
+
+@keyframes floatUp {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-150px) scale(var(--scale)); }
+}
+
+/* Sections اضافی */
+.about-section, .settings-section {
+  margin-top: 60px;
+  background: rgba(0,0,0,0.5);
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 0 40px rgba(0,0,0,0.7);
+}
+
+.about-section h2, .settings-section h2 {
+  margin-bottom: 15px;
+}
+
+/* انیمیشن ها */
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(10px);}
+  to {opacity: 1; transform: translateY(0);}
+}
